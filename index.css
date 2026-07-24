@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@800;900&family=Cinzel:wght@700;800;900&family=Montserrat:wght@700;800;900&family=Manjari:wght@400;700&family=Gayathri:wght@400;700&family=Chilanka&family=Dyuthi&family=Baloo+Chettan+2:wght@400;500;600;700;800&family=Keraleeyam&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+html, body {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar utility */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes gold-shine {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes float-particle {
+  0%, 100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-20px) scale(1.1) rotate(180deg);
+    opacity: 0.6;
+  }
+}
+
+@keyframes rotate-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-gradient-flow {
+  background-size: 300% 300%;
+  animation: gradient-flow 12s ease infinite;
+}
+
+.animate-float-particle {
+  animation: float-particle 8s ease-in-out infinite;
+}
+
+.animate-rotate-slow {
+  animation: rotate-slow 25s linear infinite;
+}
+
+.animate-gold-shine {
+  background-size: 200% auto;
+  animation: gold-shine 5s ease infinite;
+}
+
+/* Extruded Metallic Golden Ornaments 3D Typography with Shifting Shadow Glow */
+@keyframes letter-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-letter-float {
+  animation: letter-float 3.5s ease-in-out infinite, letter-glimmer 6s ease-in-out infinite;
+  display: inline-block;
+}
+
+.text-gold-3d {
+  color: #f59e0b; /* Solid gold fallback color for absolute visibility */
+  
+  /* High-intensity ultra-vibrant metallic gold gradient with pure white specular highlight sweep */
+  background: linear-gradient(
+    115deg,
+    #78350f 0%,
+    #d97706 15%,
+    #f59e0b 30%,
+    #fef08a 42%,
+    #ffffff 50%,
+    #fef08a 58%,
+    #fbbf24 70%,
+    #b45309 85%,
+    #451a03 100%
+  );
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  /* Dynamic, high-intensity golden shining sweep animation */
+  animation: gold-shine 2.8s ease-in-out infinite;
+  
+  /* Modified to use thick, wide geometric font for the 'thick fonts' request */
+  font-family: "Outfit", "Montserrat", sans-serif;
+  letter-spacing: 0.05em;
+  font-weight: 950;
+  
+  /* Subtle, thin golden stroke to enhance definition against dark backgrounds */
+  -webkit-text-stroke: 0.5px rgba(251, 191, 36, 0.6);
+
+  /* No background shadows behind the letters */
+  text-shadow: none;
+  filter: none;
+}
+
+@keyframes letter-glimmer {
+  0%, 100% {
+    filter: brightness(1.1);
+  }
+  25% {
+    filter: brightness(1.35) contrast(1.15);
+  }
+  50% {
+    filter: brightness(1.1);
+  }
+  75% {
+    filter: brightness(1.25) contrast(1.1);
+  }
+}
+
+@media (min-width: 640px) {
+  .text-gold-3d {
+    letter-spacing: 0.08em;
+    -webkit-text-stroke: 0.75px rgba(251, 191, 36, 0.6);
+  }
+}
+
